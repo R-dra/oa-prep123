@@ -28,7 +28,7 @@ Places where the spec was open and I picked the simplest reasonable option. Each
 19. **Make a Market scoring.** Quotes are scored against the expected (fair) value, as Rudra decided on 2026-12-10. If bid ≤ fair value ≤ ask, the score is 1 − (ask − bid) ÷ (max − min outcome). A miss scores 0. The solution shows the fair value and standard deviation. There is no counterparty yet; a "you get traded against" version could come later.
 20. **Fermi scoring.** The score is 1 − |log₁₀(guess ÷ truth)|, with a minimum of 0. Within 2× counts as "correct". You can type 12k, 3.5m or 2bn.
 21. **Partial-credit feedback.** In Practice with instant feedback, partial-credit drills (Intervals, Make a Market, Fermi) always pause so you can see your score. In the share grid, captured answers are 🟩 (≥ 0.66), 🟨 (≥ 0.33) or 🟧.
-22. **Timings I picked.** Numerical Reasoning: 10 questions, 90 s each (per the spec). Data Statements: 15 in 6 min. Fast Fractions: as many as you can in 2 min. Orderbooks: 5 min, +1/−1. Case Maths: 12 in 5 min. Make a Market and Intervals: 10 questions, 30 s each. Fermi: 8 questions, 45 s each.
+22. **Timings I picked.** Numerical Reasoning: 10 questions, 90 s each (per the spec). Data Statements: 15 in 6 min. Fast Fractions: as many as you can in 2 min. Orderbooks: see 36. Case Maths: 12 in 5 min. Make a Market and Intervals: 10 questions, 30 s each. Fermi: 8 questions, 45 s each.
 23. **Numerical Reasoning has no calculator.** Real tests from the big providers often allow one. Here the numbers are kept workable by hand. Questions alternate between tables and bar charts. Every bar is labelled with its value, because test charts need exact readings.
 24. **Data Statements "cannot say".** "Cannot say" items are about a period outside the table or a measure the table doesn't show (profit, staff, prices). The generator aims for an even split of True / False / Cannot say. T, F and C work as shortcuts.
 25. **"Where you'll meet it" copy** is generic ("trading-firm assessments", "graduate numerical tests from the major providers") and names no firms, so it doesn't invent mappings. Firm-specific data waits for `firms.json` in Phase 4.
@@ -49,3 +49,13 @@ Places where the spec was open and I picked the simplest reasonable option. Each
 ## Deployment
 
 - **Vercel Analytics** (Rudra, 2026-12-10). The site is deployed on Vercel. `@vercel/analytics` is the one dependency added beyond the stack, at Rudra's request. `<Analytics />` sits in the root layout and counts page views on the deployed site only. Locally its script returns a 404, which is expected.
+
+## Orderbooks rework
+
+36. **Orderbooks are arbitrage boards** (Rudra, 2026-12-11). This replaces the Phase 2 bid/ask-ladder questions. Each board holds 5–8 cards of Wood, Brick, Metal or bundles such as "Brick + 2 Wood", each with a Buy and a Sell price. You pick legs (click Buy or Sell; click again for 2× or 3×) and submit trades that leave you flat with a profit. The format is 20 boards in 6 minutes.
+37. **How boards are built.** Every card starts with a hidden fair value, Sell below it and Buy at or above it, so no mix of these cards can make money. Then 0–3 cards are mispriced against the single-item cards: a duplicate quote that crosses, a bundle you can sell for more than its parts cost, or one you can buy for less than its parts sell for. Tests check, with a separate brute-force search, that the board has an arbitrage exactly when something was planted, and that the rest of the board has none.
+38. **What counts as a find.** Each mispriced quote is one opportunity. A valid find (flat, profitable, and not two smaller arbitrages glued together) scores the mispriced quotes it uses that hadn't already been claimed. Counting every distinct combination instead let one cheap bundle produce six overlapping "arbitrages". Wrong submissions cost 0.5. Some hard boards have none, so skipping is sometimes the right answer. If time runs out mid-board, the finds on that board still count.
+
+## Drill previews
+
+39. **Hover previews** (Rudra, 2026-12-11). Resting the mouse on a drill card opens a small panel that loops through 3 real questions from that drill's generator, each followed by its answer. A fixed seed (`preview:<slug>`) keeps it the same every time. There are no video files. The panel code loads on first hover, so the catalogue page stays light. Touch screens skip it, and with reduced motion on it shows one still example. Games have no generated questions, so their panel describes the task and the score instead.
