@@ -59,3 +59,7 @@ Places where the spec was open and I picked the simplest reasonable option. Each
 ## Drill previews
 
 39. **Hover previews** (Rudra, 2026-12-11). Resting the mouse on a drill card opens a small panel that loops through 3 real questions from that drill's generator, each followed by its answer. A fixed seed (`preview:<slug>`) keeps it the same every time. There are no video files. The panel code loads on first hover, so the catalogue page stays light. Touch screens skip it, and with reduced motion on it shows one still example. Games have no generated questions, so their panel describes the task and the score instead.
+
+## Number Sequences: Fibonacci-style rules
+
+40. **Fibonacci variations** (Rudra, 2026-12-11). One rule now covers term = p × previous + q × the one before + r × three back + c. The variants are: classic Fibonacci (easy and up), Fibonacci plus or minus a constant (medium and up), weighted versions such as previous + 2 × the one before or 2 × previous + the one before (medium and up), and the sum of the last three terms (hard). Extra distractors come from mistakes specific to these rules: swapping the weights, forgetting the constant, adding three terms instead of two, or doubling the last term.
