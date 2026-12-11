@@ -66,7 +66,8 @@ export type Timing = { mode: "total" | "per-question"; seconds: number };
 export type QuestionDisplay =
   | { kind: "text" }
   | { kind: "expression"; expression: string }
-  | { kind: "sequence"; terms: (number | null)[] }
+  /** Terms may be strings for fractions such as "9/2". */
+  | { kind: "sequence"; terms: (number | string | null)[] }
   | { kind: "table"; table: DataTable }
   | { kind: "chart"; table: DataTable }
   /** Orderbooks: cards with Buy and Sell prices; the player finds the arbitrages. */
