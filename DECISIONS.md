@@ -81,3 +81,8 @@ Places where the spec was open and I picked the simplest reasonable option. Each
 43. **Following the doc's traps.** A cycle of period p always shows at least 2p steps. A repeated term or a ×1 step can be the answer. Interleaved puzzles show 7 or 8 terms, so either strand can be next. Distractors come from each family's typical slips: the wrong step in the cycle, holding a drifting multiplier fixed, continuing the wrong strand, swapping recurrence weights, × instead of ÷, mixing a numerator with the wrong denominator, or dropping the s^n term.
 44. **Every explanation has three hints** (spot it, test it, finish it) before the rule and the full sequence.
 45. **The doc's lateral bucket isn't generated** (letter counts, digit segments): it can't be made procedural without trivia.
+## Firm picker
+
+- **Firms and drills (Rudra, 2026-12-19).** The Drills page has a row of firm boxes under the search bar. Clicking one opens that firm's drills, most important first. The list in `content/firms.json` comes from public prep sites and forum reports, and Rudra confirmed it, including the anecdotal entries. Only trading firms for now: Optiver, Flow Traders, IMC, SIG, Jane Street, Akuna, Citadel, DRW, Da Vinci, Maven and Mako. Banks, HRT and Jump are left out.
+- **Logos.** The spec said plain-text badges only, but Rudra asked for small logos. They are the firms' site icons, loaded by the visitor's browser from Google's favicon service, so no logo files sit in the repo. If an icon fails to load, a letter shows instead.
+- **"Cognitive games"** for Optiver (Zap-N style: memory, attention, multitasking) and IMC map to Sequence Memory, Visual Memory, Digit Span, Arrow Flanker and Task Switching.
